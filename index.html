@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toko Emas Sinar Mulia — Katalog Perhiasan &amp; Logam Mulia</title>
+  <meta name="description" content="Katalog resmi perhiasan emas 24K, 17K, 8K dan Logam Mulia Toko Emas Sinar Mulia. Transparan, terpercaya, dan bersurat resmi." />
+
+  <!-- Google Fonts: Playfair Display (Elegan) & Plus Jakarta Sans (Modern & Mudah Dibaca) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: {
+              50: '#FDFCFA',
+              100: '#FAF8F4',
+              200: '#F2EEE6',
+              300: '#E7E1D5',
+            },
+            gold: {
+              50: '#FBF7EB',
+              100: '#F5EACD',
+              200: '#EAD399',
+              300: '#DCB762',
+              400: '#CC9E3A',
+              500: '#B58424',
+              600: '#94681A',
+              700: '#744F15',
+            },
+            charcoal: {
+              950: '#12161B',
+              900: '#1B2027',
+              800: '#272E38',
+              700: '#3B4452',
+              600: '#535E6E',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(27, 32, 39, 0.06)',
+            card: '0 2px 12px -2px rgba(27, 32, 39, 0.05), 0 1px 3px rgba(27, 32, 39, 0.04)',
+            cardHover: '0 14px 30px -8px rgba(148, 104, 26, 0.14), 0 4px 10px -2px rgba(27, 32, 39, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #FAF8F4;
+      color: #1B2027;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Sembunyikan scrollbar horizontal pada pill kategori mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Animasi halus untuk modal dan drawer */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+    .animate-slide-up {
+      animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .animate-slide-right {
+      animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold-100 selection:text-charcoal-900">
+
+  <!-- ==================== TOP BAR: HARGA ACUAN EMAS HARI INI ==================== -->
+  <div class="bg-charcoal-900 text-ivory-100 border-b border-gold-600/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
+      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-200 border border-gold-400/30 font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-300 animate-pulse"></span>
+            Harga Acuan Hari Ini
+          </span>
+          <span id="priceDateLabel" class="text-ivory-300/80 hidden sm:inline">Simulasi UI</span>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-5 overflow-x-auto no-scrollbar py-0.5 tabular-nums">
+          <div class="flex items-center gap-1.5 whitespace-nowrap">
+            <span class="text-gold-300 font-semibold">24K (999.9):</span>
+            <span id="rate24k" class="font-semibold text-white">Rp 1.560.000</span>
+            <span class="text-ivory-300/60">/gr</span>
+          </div>
+          <span class="text-charcoal-700 hidden sm:inline">|</span>
+          <div class="flex items-center gap-1.5 whitespace-nowrap">
+            <span class="text-gold-300 font-semibold">17K (750):</span>
+            <span id="rate17k" class="font-semibold text-white">Rp 1.240.000</span>
+            <span class="text-ivory-300/60">/gr</span>
+          </div>
+          <span class="text-charcoal-700 hidden sm:inline">|</span>
+          <div class="flex items-center gap-1.5 whitespace-nowrap">
+            <span class="text-gold-300 font-semibold">8K (375):</span>
+            <span id="rate8k" class="font-semibold text-white">Rp 680.000</span>
+            <span class="text-ivory-300/60">/gr</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HEADER / NAVIGASI UTAMA ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-ivory-300/90 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-3 h-16 sm:h-[72px]">
+        <!-- Logo Toko Emas -->
+        <a href="#katalog" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-charcoal-900 via-charcoal-800 to-charcoal-900 border border-gold-400/50 flex items-center justify-center shadow-sm group-hover:border-gold-300 transition-colors">
+            <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" aria-hidden="true">
+              <path d="M18 4L28.5 14.5L18 32L7.5 14.5L18 4Z" stroke="url(#logoGold)" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M7.5 14.5H28.5" stroke="url(#logoGold)" stroke-width="1.4"/>
+              <path d="M18 4L13.5 14.5L18 32L22.5 14.5L18 4Z" stroke="url(#logoGold)" stroke-width="1.2" opacity="0.8"/>
+              <defs>
+                <linearGradient id="logoGold" x1="7" y1="4" x2="29" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#F5EACD"/>
+                  <stop offset="0.5" stop-color="#D4AF37"/>
+                  <stop offset="1" stop-color="#B58424"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-serif font-semibold text-base sm:text-lg tracking-tight text-charcoal-900 group-hover:text-gold-700 transition-colors" id="storeNameHeader">
+              Toko Emas Sinar Mulia
+            </div>
+            <div class="text-[11px] uppercase tracking-[0.14em] text-gold-600 font-medium">
+              Perhiasan &amp; Logam Mulia
+            </div>
+          </div>
+        </a>
+
+        <!-- Pencarian Cepat (Desktop) -->
+        <div class="hidden md:flex flex-1 max-w-lg mx-4">
+          <div class="relative w-full">
+            <i data-lucide="search" class="w-4 h-4 text-charcoal-600/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              type="text"
+              id="searchInputDesktop"
+              placeholder="Cari model, kode, kadar (750, 24K), atau gramasi (3,45)..."
+              class="w-full pl-10 pr-9 py-2.5 text-sm bg-ivory-100 border border-ivory-300 rounded-xl text-charcoal-900 placeholder:text-charcoal-600/60 focus:outline-none focus:bg-white focus:border-gold-400 focus:ring-2 focus:ring-gold-200/60 transition"
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="clearSearchDesktop"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-charcoal-600 hover:text-charcoal-900 hover:bg-ivory-200 transition"
+              aria-label="Hapus pencarian"
+            >
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi Kanan -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <!-- Info Harga Singkat (Desktop Link ke Footer/Transparansi) -->
+          <a href="#info-toko" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-charcoal-700 hover:text-gold-700 rounded-lg hover:bg-ivory-100 transition">
+            <i data-lucide="shield-check" class="w-4 h-4 text-gold-600"></i>
+            <span>Surat &amp; Lokasi</span>
+          </a>
+
+          <!-- Tombol Daftar Pilihan / Keranjang -->
+          <button
+            type="button"
+            id="openDrawerBtn"
+            class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-white text-xs sm:text-sm font-medium shadow-sm transition active:scale-[0.98]"
+            aria-label="Buka Daftar Pilihan Produk"
+          >
+            <i data-lucide="shopping-bag" class="w-4 h-4 text-gold-300"></i>
+            <span class="hidden sm:inline">Daftar Pilihan</span>
+            <span class="sm:hidden">Pilihan</span>
+            <span
+              id="headerCartBadge"
+              class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gold-400 text-charcoal-950 text-[11px] font-bold tabular-nums transition-transform"
+            >0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pencarian Cepat (Mobile) -->
+      <div class="pb-3 md:hidden">
+        <div class="relative w-full">
+          <i data-lucide="search" class="w-4 h-4 text-charcoal-600/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            type="text"
+            id="searchInputMobile"
+            placeholder="Cari cincin, 750, 24K, Antam, atau berat gram..."
+            class="w-full pl-10 pr-9 py-2.5 text-sm bg-ivory-100 border border-ivory-300 rounded-xl text-charcoal-900 placeholder:text-charcoal-600/60 focus:outline-none focus:bg-white focus:border-gold-400 focus:ring-2 focus:ring-gold-200/60 transition"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="clearSearchMobile"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-charcoal-600 hover:text-charcoal-900"
+            aria-label="Hapus pencarian"
+          >
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== BANNER RINGKAS & TRANSPARANSI ==================== -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-ivory-200/80 via-ivory-100 to-ivory-100 border-b border-ivory-300/80">
+    <!-- Aksen garis halus emas -->
+    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-400/50 to-transparent"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-700 mb-2">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-500"></i>
+            <span>Katalog Resmi Digital • Transparan &amp; Bersurat</span>
+          </div>
+          <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal-900 tracking-tight leading-snug">
+            Koleksi Lengkap Perhiasan Emas &amp; Logam Mulia
+          </h1>
+          <p class="mt-2 text-sm text-charcoal-700 leading-relaxed">
+            Jelajahi seluruh koleksi cincin, kalung, gelang, anting, liontin, hingga emas batangan bersertifikat. Pilih model yang diminati lalu konsultasikan langsung dengan admin kami via WhatsApp.
+          </p>
+        </div>
+
+        <!-- Kotak Catatan Transparansi -->
+        <div class="lg:max-w-md w-full bg-white/90 border border-gold-200/90 rounded-2xl p-4 shadow-soft">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gold-50 border border-gold-200 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="scale" class="w-4 h-4 text-gold-600"></i>
+            </div>
+            <div class="text-xs leading-relaxed text-charcoal-700">
+              <p class="font-semibold text-charcoal-900 mb-0.5">Catatan Transparansi Harga &amp; Timbangan</p>
+              <p>
+                Harga yang tertera merupakan <strong>estimasi berdasarkan harga acuan hari ini</strong>. Harga final saat transaksi akan menyesuaikan <strong>berat timbangan digital aktual</strong>, pergerakan harga emas harian, serta ongkos/ketentuan toko.
+              </p>
+            </div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-ivory-200 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-charcoal-600 font-medium">
+            <span class="inline-flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-gold-600"></i> Kadar Teruji</span>
+            <span class="inline-flex items-center gap-1"><i data-lucide="file-check" class="w-3.5 h-3.5 text-gold-600"></i> Nota Resmi &amp; Buyback</span>
+            <span class="inline-flex items-center gap-1"><i data-lucide="message-circle" class="w-3.5 h-3.5 text-gold-600"></i> Tanya Real Photo/Video</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== KATALOG UTAMA PRODUK EMAS ==================== -->
+  <main id="katalog" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Panel Filter & Sorting -->
+    <section aria-label="Filter dan Pengurutan Katalog" class="bg-white border border-ivory-300/90 rounded-2xl p-4 sm:p-5 shadow-card mb-6">
+      <!-- Baris 1: Filter Kategori -->
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-charcoal-600 flex items-center gap-1.5">
+            <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-gold-600"></i>
+            Kategori Produk
+          </span>
+          <button
+            type="button"
+            id="resetFiltersBtn"
+            class="hidden text-xs font-semibold text-gold-700 hover:text-gold-600 inline-flex items-center gap-1 transition"
+          >
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            Reset Filter
+          </button>
+        </div>
+
+        <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filter kategori emas">
+          <!-- Diisi otomatis via JavaScript -->
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="my-4 border-t border-ivory-200"></div>
+
+      <!-- Baris 2: Filter Kadar, Status Ready, & Sorting -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+        <!-- Filter Kadar -->
+        <div class="md:col-span-5">
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal-600 mb-1.5">
+            Kadar Emas
+          </label>
+          <div id="purityFilterBar" class="flex flex-wrap items-center gap-1.5">
+            <!-- Diisi otomatis via JavaScript -->
+          </div>
+        </div>
+
+        <!-- Filter Cepat Ready Stock -->
+        <div class="md:col-span-3 flex items-center md:pb-1.5">
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none group">
+            <input
+              type="checkbox"
+              id="readyOnlyToggle"
+              class="w-4 h-4 rounded border-ivory-300 text-gold-600 focus:ring-gold-400 cursor-pointer accent-[#B58424]"
+            />
+            <span class="text-xs sm:text-sm font-medium text-charcoal-800 group-hover:text-charcoal-950">
+              Hanya tampilkan <span class="text-emerald-700 font-semibold">Ready Stock</span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Sorting -->
+        <div class="md:col-span-4">
+          <label for="sortSelect" class="block text-[11px] font-semibold uppercase tracking-wider text-charcoal-600 mb-1.5">
+            Urutkan Berdasarkan
+          </label>
+          <div class="relative">
+            <select
+              id="sortSelect"
+              class="w-full appearance-none pl-3.5 pr-9 py-2.5 text-sm bg-ivory-100 border border-ivory-300 rounded-xl text-charcoal-900 font-medium focus:outline-none focus:bg-white focus:border-gold-400 focus:ring-2 focus:ring-gold-200/60 transition cursor-pointer"
+            >
+              <option value="newest">Terbaru</option>
+              <option value="weight-asc">Berat: Terkecil – Terbesar</option>
+              <option value="weight-desc">Berat: Terbesar – Terkecil</option>
+              <option value="price-asc">Harga: Terendah – Tertinggi</option>
+              <option value="price-desc">Harga: Tertinggi – Terendah</option>
+            </select>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-charcoal-600 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status Hasil Pencarian & Ringkasan -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-0.5">
+      <p id="resultCountText" class="text-sm text-charcoal-700">
+        Menampilkan <strong class="text-charcoal-900">18</strong> produk emas
+      </p>
+      <div id="activeFilterTags" class="flex flex-wrap items-center gap-1.5 text-xs"></div>
+    </div>
+
+    <!-- Grid Seluruh Produk Emas -->
+    <section
+      id="productGrid"
+      aria-label="Daftar Produk Emas"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
+    >
+      <!-- Kartu produk dirender oleh JavaScript -->
+    </section>
+
+    <!-- Empty State jika pencarian/filter tidak menemukan produk -->
+    <div id="emptyState" class="hidden bg-white border border-ivory-300 rounded-2xl p-10 text-center my-6 shadow-card">
+      <div class="w-14 h-14 rounded-2xl bg-ivory-100 border border-ivory-300 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="search-x" class="w-6 h-6 text-gold-600"></i>
+      </div>
+      <h3 class="font-serif text-xl font-semibold text-charcoal-900">Produk Tidak Ditemukan</h3>
+      <p class="text-sm text-charcoal-600 mt-1.5 max-w-md mx-auto">
+        Belum ada model emas yang sesuai dengan kata kunci atau kombinasi filter yang dipilih. Coba ubah kata kunci atau reset filter.
+      </p>
+      <button
+        type="button"
+        id="emptyResetBtn"
+        class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-white text-sm font-medium transition"
+      >
+        <i data-lucide="rotate-ccw" class="w-4 h-4 text-gold-300"></i>
+        Tampilkan Semua Produk
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="info-toko" class="mt-12 bg-charcoal-900 text-ivory-200 border-t border-gold-600/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Kolom 1: Brand -->
+        <div class="lg:col-span-1">
+          <div class="font-serif text-xl font-semibold text-white">Toko Emas Sinar Mulia</div>
+          <p class="text-xs uppercase tracking-[0.14em] text-gold-300 mt-0.5">Sejak 1998 • Terpercaya &amp; Bersurat</p>
+          <p class="mt-3 text-sm text-ivory-300/80 leading-relaxed">
+            Menyediakan koleksi perhiasan emas pilihan berbagai kadar serta emas batangan logam mulia bersertifikat resmi dengan standar timbangan transparan.
+          </p>
+        </div>
+
+        <!-- Kolom 2: Alamat & Jam Buka -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-gold-300 mb-3 flex items-center gap-1.5">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+            Alamat &amp; Jam Operasional
+          </h4>
+          <p class="text-sm text-ivory-100 font-medium">Ruko Pusat Perhiasan Blok A No. 18</p>
+          <p class="text-sm text-ivory-300/80 mt-0.5">Jl. Sudirman Raya, Jakarta Pusat 10220</p>
+          <div class="mt-3 space-y-1 text-xs text-ivory-300/80">
+            <div class="flex justify-between gap-2 max-w-[230px]">
+              <span>Senin – Sabtu</span>
+              <span class="text-ivory-100 font-medium">09.30 – 19.30 WIB</span>
+            </div>
+            <div class="flex justify-between gap-2 max-w-[230px]">
+              <span>Minggu &amp; Hari Besar</span>
+              <span class="text-ivory-100 font-medium">10.00 – 17.00 WIB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom 3: Info Surat & Nota Pembelian -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-gold-300 mb-3 flex items-center gap-1.5">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+            Ketentuan Surat &amp; Buyback
+          </h4>
+          <ul class="space-y-2 text-xs text-ivory-300/85 leading-relaxed">
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-3.5 h-3.5 text-gold-400 shrink-0 mt-0.5"></i>
+              <span>Setiap pembelian disertai <strong>Nota / Surat Resmi Toko</strong> yang mencantumkan kode, kadar, dan berat aktual.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-3.5 h-3.5 text-gold-400 shrink-0 mt-0.5"></i>
+              <span>Simpan surat pembelian asli untuk layanan <strong>jual kembali (buyback)</strong> maupun tukar tambah di toko.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check" class="w-3.5 h-3.5 text-gold-400 shrink-0 mt-0.5"></i>
+              <span>Penimbangan ulang dilakukan secara terbuka menggunakan timbangan digital terkalibrasi.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Kolom 4: Kontak & Catatan Prototype -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-gold-300 mb-3 flex items-center gap-1.5">
+            <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+            Layanan Konsultasi Admin
+          </h4>
+          <p class="text-sm text-ivory-100 font-medium tabular-nums">+62 812-3456-789</p>
+          <p class="text-xs text-ivory-300/75 mt-1">
+            Hubungi admin via WhatsApp untuk ketersediaan ukuran, permintaan video produk asli, atau reservasi kunjungan toko.
+          </p>
+          <button
+            type="button"
+            id="footerDirectWaBtn"
+            class="mt-3.5 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            Chat Admin via WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <!-- Catatan Prototype -->
+      <div class="mt-10 pt-6 border-t border-charcoal-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="inline-flex items-start sm:items-center gap-2 text-xs text-gold-200/90 bg-gold-500/10 border border-gold-400/25 rounded-xl px-3.5 py-2.5">
+          <i data-lucide="info" class="w-4 h-4 text-gold-300 shrink-0 mt-0.5 sm:mt-0"></i>
+          <span>
+            <strong>Catatan Prototype:</strong> Halaman ini merupakan contoh tampilan awal katalog untuk bahan diskusi alur sistem, penyesuaian struktur harga, foto produk asli, dan integrasi WhatsApp/admin toko.
+          </span>
+        </div>
+        <p class="text-xs text-ivory-300/60 shrink-0">
+          &copy; <span id="currentYear"></span> Toko Emas Sinar Mulia
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING BAR MOBILE (SAAT ADA ITEM DIPILIH) ==================== -->
+  <div
+    id="mobileStickyCartBar"
+    class="hidden fixed bottom-3 inset-x-3 z-30 md:hidden animate-slide-up"
+  >
+    <button
+      type="button"
+      id="mobileStickyCartBtn"
+      class="w-full bg-charcoal-900 text-white border border-gold-400/40 rounded-2xl px-4 py-3 shadow-xl flex items-center justify-between gap-3 active:scale-[0.99] transition"
+    >
+      <div class="flex items-center gap-3 text-left">
+        <div class="w-9 h-9 rounded-xl bg-gold-400 text-charcoal-950 flex items-center justify-center font-bold text-sm tabular-nums" id="mobileBarCount">0</div>
+        <div>
+          <div class="text-xs text-gold-200 font-medium">Daftar Pilihan (<span id="mobileBarWeight" class="tabular-nums">0 gr</span>)</div>
+          <div class="text-sm font-bold text-white tabular-nums" id="mobileBarTotal">Rp 0</div>
+        </div>
+      </div>
+      <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-300 shrink-0">
+        <span>Lihat &amp; WA</span>
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </div>
+    </button>
+  </div>
+
+  <!-- ==================== MODAL DETAIL PRODUK ==================== -->
+  <div
+    id="productModal"
+    class="hidden fixed inset-0 z-50 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalProductName"
+  >
+    <!-- Backdrop -->
+    <div id="productModalBackdrop" class="fixed inset-0 bg-charcoal-950/65 backdrop-blur-sm animate-fade-in"></div>
+
+    <!-- Modal Panel -->
+    <div class="relative min-h-full flex items-center justify-center p-3 sm:p-6">
+      <div class="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-ivory-300 overflow-hidden animate-slide-up">
+        <!-- Close Button -->
+        <button
+          type="button"
+          id="closeProductModalBtn"
+          class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-ivory-100 border border-ivory-300 text-charcoal-800 flex items-center justify-center shadow-sm transition"
+          aria-label="Tutup detail produk"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+
+        <div id="productModalBody" class="grid grid-cols-1 md:grid-cols-12">
+          <!-- Konten detail dirender oleh JavaScript -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DRAWER DAFTAR PILIHAN / KERANJANG WHATSAPP ==================== -->
+  <div
+    id="cartDrawer"
+    class="hidden fixed inset-0 z-50 overflow-hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerTitle"
+  >
+    <!-- Backdrop -->
+    <div id="cartDrawerBackdrop" class="fixed inset-0 bg-charcoal-950/60 backdrop-blur-sm animate-fade-in"></div>
+
+    <!-- Panel Kanan -->
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-8 sm:pl-12">
+      <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col h-full animate-slide-right">
+        <!-- Header Drawer -->
+        <div class="px-5 py-4 bg-charcoal-900 text-white flex items-center justify-between border-b border-gold-500/30">
+          <div>
+            <h2 id="drawerTitle" class="font-serif text-lg font-semibold flex items-center gap-2">
+              <i data-lucide="shopping-bag" class="w-4 h-4 text-gold-300"></i>
+              Daftar Pilihan Emas
+            </h2>
+            <p id="drawerSubtitle" class="text-xs text-ivory-300/80 mt-0.5">
+              Simpan model yang diminati lalu konsultasikan via WhatsApp
+            </p>
+          </div>
+          <button
+            type="button"
+            id="closeDrawerBtn"
+            class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition"
+            aria-label="Tutup daftar pilihan"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Body Item List -->
+        <div id="drawerItemsContainer" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 bg-ivory-50">
+          <!-- Item daftar pilihan dirender oleh JavaScript -->
+        </div>
+
+        <!-- Footer Ringkasan & Checkout WhatsApp -->
+        <div id="drawerFooter" class="border-t border-ivory-300 bg-white p-4 sm:p-5 space-y-3.5">
+          <!-- Form Opsional Nama & Catatan Pembeli -->
+          <div class="grid grid-cols-1 gap-2">
+            <input
+              type="text"
+              id="buyerNameInput"
+              placeholder="Nama Anda (opsional, untuk sapaan di WA)"
+              class="w-full px-3 py-2 text-xs bg-ivory-100 border border-ivory-300 rounded-lg text-charcoal-900 placeholder:text-charcoal-600/60 focus:outline-none focus:bg-white focus:border-gold-400"
+            />
+            <input
+              type="text"
+              id="buyerNoteInput"
+              placeholder="Catatan (misal: ukuran jari 14, minta video produk, atau datang ke toko)"
+              class="w-full px-3 py-2 text-xs bg-ivory-100 border border-ivory-300 rounded-lg text-charcoal-900 placeholder:text-charcoal-600/60 focus:outline-none focus:bg-white focus:border-gold-400"
+            />
+          </div>
+
+          <!-- Total Estimasi -->
+          <div class="bg-ivory-100 border border-ivory-300 rounded-xl p-3.5 space-y-1.5 text-sm">
+            <div class="flex items-center justify-between text-xs text-charcoal-700">
+              <span>Total Unit Dipilih</span>
+              <span id="drawerTotalQty" class="font-semibold text-charcoal-900 tabular-nums">0 item</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-charcoal-700">
+              <span>Total Estimasi Berat</span>
+              <span id="drawerTotalWeight" class="font-semibold text-charcoal-900 tabular-nums">0,00 gr</span>
+            </div>
+            <div class="pt-1.5 border-t border-ivory-300 flex items-center justify-between">
+              <span class="font-semibold text-charcoal-900 text-sm">Total Estimasi Harga</span>
+              <span id="drawerTotalPrice" class="font-bold text-base text-gold-700 tabular-nums">Rp 0</span>
+            </div>
+            <p class="text-[11px] text-charcoal-600 leading-snug pt-1">
+              *Estimasi harga dapat menyesuaikan berat timbangan aktual, ongkos, &amp; update harga emas saat konfirmasi dengan admin.
+            </p>
+          </div>
+
+          <!-- Tombol Aksi WA & Salin -->
+          <div class="space-y-2">
+            <button
+              type="button"
+              id="checkoutWaBtn"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-charcoal-600/40 disabled:cursor-not-allowed text-white text-sm font-semibold shadow-sm transition active:scale-[0.99]"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Konsultasi &amp; Pesan via WhatsApp</span>
+            </button>
+
+            <div class="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                id="copyWaMessageBtn"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-ivory-100 hover:bg-ivory-200 border border-ivory-300 text-charcoal-800 text-xs font-medium transition"
+              >
+                <i data-lucide="copy" class="w-3.5 h-3.5 text-gold-600"></i>
+                <span>Salin Ringkasan Pesan</span>
+              </button>
+              <button
+                type="button"
+                id="clearCartBtn"
+                class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg hover:bg-red-50 text-red-600 text-xs font-medium transition"
+              >
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                <span>Kosongkan</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toastContainer"
+    class="fixed top-20 right-4 z-[60] flex flex-col gap-2 pointer-events-none max-w-xs w-full"
+    aria-live="polite"
+  ></div>
+
+  <!-- ==================== SCRIPT APLIKASI ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * KONFIGURASI TOKO (MUDAH DISESUAIKAN SAAT DISKUSI FLOW SISTEM)
+     * =========================================================================
+     */
+    const STORE_CONFIG = {
+      name: 'Toko Emas Sinar Mulia',
+      whatsappNumber: '628123456789', // Format internasional tanpa tanda + atau 0 di depan
+      currencyLocale: 'id-ID',
+      // Simulasi harga acuan emas per gram hari ini (Rupiah)
+      goldRates: {
+        '24K / 999.9': 1560000,
+        '17K / 750': 1240000,
+        '8K / 375': 680000,
+      },
+      storageKey: 'sinar_mulia_selection_v1',
+    };
+
+    const CATEGORIES = [
+      'Semua',
+      'Cincin',
+      'Kalung',
+      'Gelang',
+      'Anting',
+      'Liontin',
+      'Logam Mulia',
+    ];
+
+    const PURITY_OPTIONS = [
+      'Semua Kadar',
+      '24K / 999.9',
+      '17K / 750',
+      '8K / 375',
+    ];
+
+    /**
+     * =========================================================================
+     * DATA KATALOG PRODUK EMAS (18 ITEM LENGKAP & BERVARIASI)
+     * Catatan: Jika sudah memiliki foto asli, isi properti `imageUrl` dengan
+     * path/URL gambar produk; jika kosong, sistem menampilkan ilustrasi studio.
+     * =========================================================================
+     */
+    const RAW_PRODUCTS = [
+      // --- CINCIN (4 ITEM) ---
+      {
+        id: 'SM-CN-001',
+        name: 'Cincin Solitaire Aurum Classic',
+        category: 'Cincin',
+        purity: '17K / 750',
+        weight: 2.85,
+        makingFee: 165000,
+        status: 'Ready',
+        sizeSpec: 'Ukuran Jari 12 – 16 (Gratis Resize)',
+        typeSpec: 'Perhiasan Cincin • Yellow Gold + Zirkon AAA',
+        certificateNote: 'Baru • Disertai Nota/Surat Resmi Toko Emas Sinar Mulia & Garansi Buyback.',
+        description: 'Desain solitaire klasik dengan cakar enam presisi yang menonjolkan kilau batu zirkon utama. Nyaman dipakai harian maupun acara formal.',
+        tone: 'yellow17',
+        visualType: 'ring-solitaire',
+        createdOrder: 18,
+        imageUrl: '',
+      },
+      {
+        id: 'SM-CN-002',
+        name: 'Cincin Lilit Mahkota Rose',
+        category: 'Cincin',
+        purity: '8K / 375',
+        weight: 1.65,
+        makingFee: 95000,
+        status: 'Ready',
+        sizeSpec: 'Ukuran Jari 11 – 15',
+        typeSpec: 'Perhiasan Cincin • Rose Gold Modern',
+        certificateNote: 'Baru • Lengkap Surat Pembelian Resmi Toko.',
+        description: 'Cincin emas muda bernuansa rose gold lembut dengan siluet lilit elegan. Ringan, manis, dan ideal sebagai hadiah maupun pemakaian sehari-hari.',
+        tone: 'rose',
+        visualType: 'ring-twist',
+        createdOrder: 16,
+        imageUrl: '',
+      },
+      {
+        id: 'SM-CN-003',
+        name: 'Cincin Nikah Polos Elegan (Satuan)',
+        category: 'Cincin',
+        purity: '17K / 750',
+        weight: 3.45,
+        makingFee: 185000,
+        status: 'Ready',
+        sizeSpec: 'Ukuran Jari 10 – 20 (Tersedia Pasangan)',
+        typeSpec: 'Perhiasan Cincin • Yellow Gold Comfort Fit',
+        certificateNote: 'Baru • Nota Resmi Toko + Gratis Ukir Nama Bagian Dalam.',
+        description: 'Cincin polos finishing kilap cermin dengan profil comfort-fit di bagian dalam sehingga sangat nyaman digunakan sepanjang hari.',
+        tone: 'yellow17',
+        visualType: 'ring-band',
+        createdOrder: 14,
+        imageUrl: '',
+      },
+      {
+        id: 'SM-CN-004',
+        name: 'Cincin Ukir Heritage Kendari',
+        category: 'Cincin',
+        purity: '24K / 999.9',
+        weight: 4.20,
+        makingFee: 260000,
+        status: 'Stok Terbatas',
+        sizeSpec: 'Ukuran Jari 13 – 17',
+        typeSpec: 'Perhiasan Emas Tua • Yellow Gold 24K',
+        certificateNote: 'Baru • Nota Resmi Toko Emas Sinar Mulia (Kadar Emas Murni 24K).',
+        description: 'Sentuhan ukiran klasik bernilai investasi tinggi dengan kilau kuning keemasan khas kadar 24K. Cocok untuk koleksi maupun mahar.',
+        tone: 'yellow24',
+        visualType: 'ring-heritage',
+        createdOrder: 11,
+        imageUrl: '',
+      },
+
+      // --- KALUNG (3 ITEM) ---
+      {
+        id: 'SM-KL-001',
+        name: 'Kalung Rantai Italia Nori Halus',
+        category: 'Kalung',
+        purity: '17K / 750',
+        weight: 4.80,
+        makingFee: 240000,
+        status: 'Ready',
+        sizeSpec: 'Panjang 45 cm • Pengait Kokot Udang',
+        typeSpec: 'Perhiasan Kalung • Yellow Gold Italia',
+        certificateNote: 'Baru • Lengkap Surat/Nota Resmi Toko & Box Eksklusif.',
+        description: 'Rantai Nori halus khas Italia yang kuat namun tetap lentur mengikuti lekuk leher. Sangat serasi dipadukan dengan berbagai model liontin.',
+        tone: 'yellow17',
+        visualType: 'necklace-fine',
+        createdOrder: 17,
+        imageUrl: '',
+      },
+      {
+        id: 'SM-KL-002',
+        name: 'Kalung Milano Kombinasi Biji Lada',
+        category: 'Kalung',
+        purity: '17K / 750',
+        weight: 7.25,
+        makingFee: 320000,
+        status: 'Stok Terbatas',
+        sizeSpec: 'Panjang 50 cm • Lebar ± 2,2 mm',
+        typeSpec: 'Perhiasan Kalung • Two-Tone Yellow & White Gold',
+        certificateNote: 'Baru • Nota Resmi Toko + Garansi Cuci Kilap Gratis.',
+        description: 'Perpaduan rantai Milano solid dengan aksen butiran biji lada berkilau yang memantulkan cahaya mewah tanpa perlu tambahan liontin.',
+        tone: 'twotone',
+        visualType: 'necklace-beaded',
+        createdOrder: 12,
+        imageUrl: '',
+      },
+      {
+        id: 'SM-KL-003',
+        name: 'Kalung Rantai Santa Minimalis',
+        category: 'Kalung',
+        purity: '8K / 375',
+        weight: 3.10,
+        makingFee: 140000,
+        status: 'Ready',
+        sizeSpec: 'Panjang 42 cm',
+        typeSpec: 'Perhiasan Kalung • Yellow Gold 8K',
+        certificateNote: 'Baru • Disertai Nota Resmi Pembelian Toko.',
+        description: 'Kalung rantai Santa bernuansa minimalis dan elegan dengan bobot ringan, cocok untuk melengkapi gaya kasual maupun kantor.',
+        tone: 'yellow17',
+        visualType: 'necklace-chain',
+        createdOrder: 8,
+        imageUrl: '',
+      },
+
+      // --- GELANG (3 ITEM) ---
+      {
+        id: 'SM-GL-001',
+        name: 'Gelang Bangle Oval Clasp Modern',
+        category: 'Gelang',
+        purity: '17K / 750',
+        weight: 8.50,
+        makingFee: 380000,
+        status: 'Ready',
+        sizeSpec: 'Diameter Dalam 5,6 cm (Oval Ergonomis)',
+        typeSpec: 'Perhiasan Gelang • Yellow Gold Pengait Ganda',
+        certificateNote: 'Baru • Lengkap Surat Resmi Toko & Kotak Beludru.',
+        description: 'Gelang bangle berbentuk oval ergonomis mengikuti pergelangan tangan, dilengkapi pengait klik ganda yang aman dan tampilan sleek modern.',
+        tone: 'yellow17',
+        visualType: 'bracelet-bangle',
+        createdOrder: 15,
+        imageUrl: '',
+      },
+      {
+        id: 'SM-GL-002',
+        name: 'Gelang Rantai Paperclip Chic',
+        category: 'Gelang',
+        purity: '8K / 375',
+        weight: 3.85,
+        makingFee: 165000,
+        status: 'Ready',
+        sizeSpec: 'Panjang 17 – 19 cm (Tersedia Extender)',
+        typeSpec: 'Perhiasan Gelang • Yellow Gold 8K',
+        certificateNote: 'Baru • Lengkap Surat Pembelian Resmi Toko.',
+        description: 'Model mata rantai paperclip kekinian yang tegas namun ringan, mudah dipadukan dengan jam tangan maupun gelang lainnya (stacking).',
+        tone: 'yellow17',
+        visualType: 'bracelet-paperclip',
+        createdOrder: 10,
+        imageUrl: '',
+      },
+      {
+        id: 'SM-GL-003',
+        name: 'Gelang Keroncong Klasik 24K',
+        category: 'Gelang',
+        purity: '24K / 999.9',
+        weight: 12.40,
+        makingFee: 450000,
+        status: 'Pre-Order',
+        sizeSpec: 'Diameter 5,8 cm (Estimasi Pengerjaan 5–7 Hari)',
+        typeSpec: 'Perhiasan Emas Tua • Yellow Gold 24K Ukir Halus',
+        certificateNote: 'Pre-Order Baru • Nota Resmi Kadar 24K + Timbang Transparan Saat Serah Terima.',
+        description: 'Gelang keroncong klasik kadar tinggi 24K dengan ukiran diamond-cut halus. Sangat diminati sebagai perhiasan warisan sekaligus aset investasi.',
+        tone: 'yellow24',
+        visualType: 'bracelet-keroncong',
+        createdOrder: 6,
+        imageUrl: '',
+      },
+
+      // --- ANTING (3 ITEM) ---
+      {
+        id: 'SM-AT-001',
+        name: 'Anting Tusuk Mutiara & Emas',
+        category: 'Anting',
+        purity: '17K / 750',
+        weight: 1.95,
+        makingFee: 145000,
+        status: 'Ready',
+        sizeSpec: 'Diameter Mutiara ± 7,5 mm (Sepasang)',
+        typeSpec: 'Perhiasan Anting • Yellow Gold + Mutiara Air Tawar',
+        certificateNote: 'Baru • Surat Resmi Toko (Berat Emas Dicatat Terpisah di Nota).',
+        description: 'Perpaduan klasik kilau mutiara lembut dan bingkai emas 17K yang memancarkan kesan anggun, bersih, dan timeless.',
+        tone: 'yellow17',
+        visualType: 'earring-pearl',
+        createdOrder: 13,
+        imageUrl: '',
+      },
+      {
+        id: 'SM-AT-002',
+        name: 'Anting Gipsy Ring Polos Harian',
+        category: 'Anting',
+        purity: '8K / 375',
+        weight: 1.25,
+        makingFee: 85000,
+        status: 'Ready',
+        sizeSpec: 'Diameter Ring 12 mm (Sepasang)',
+        typeSpec: 'Perhiasan Anting • Yellow Gold Pengait Klik',
+        certificateNote: 'Baru • Lengkap Surat/Nota Resmi Toko.',
+        description: 'Anting gipsy ring polos dengan pengait klik yang praktis dan tidak mudah tersangkut. Sangat nyaman digunakan untuk aktivitas harian.',
+        tone: 'yellow17',
+        visualType: 'earring-hoop',
+        createdOrder: 7,
+        imageUrl: '',
+      },
+      {
+        id: 'SM-AT-003',
+        name: 'Anting Gantung Teardrop Filigree',
+        category: 'Anting',
+        purity: '17K / 750',
+        weight: 3.60,
+        makingFee: 210000,
+        status: 'Stok Terbatas',
+        sizeSpec: 'Panjang 2,8 cm (Sepasang)',
+        typeSpec: 'Perhiasan Anting • Rose Gold Filigree',
+        certificateNote: 'Baru • Disertai Nota Resmi Toko & Kotak Perhiasan.',
+        description: 'Anting gantung siluet tetes embun dengan detail ukiran filigree halus yang memberi kesan mewah pada pesta atau acara spesial.',
+        tone: 'rose',
+        visualType: 'earring-teardrop',
+        createdOrder: 9,
+        imageUrl: '',
+      },
+
+      // --- LIONTIN (2 ITEM) ---
+      {
+        id: 'SM-LT-001',
+        name: 'Liontin Tetes Embun Zirkon',
+        category: 'Liontin',
+        purity: '17K / 750',
+        weight: 1.75,
+        makingFee: 135000,
+        status: 'Ready',
+        sizeSpec: 'Tinggi 1,8 cm (Hanya Liontin, Tanpa Rantai)',
+        typeSpec: 'Perhiasan Liontin • Yellow Gold + Zirkon AAA',
+        certificateNote: 'Baru • Lengkap Surat Pembelian Resmi Toko.',
+        description: 'Liontin model teardrop ramping dengan kilau batu zirkon jernih di bagian tengah. Mudah dipasangkan dengan kalung rantai halus.',
+        tone: 'yellow17',
+        visualType: 'pendant-drop',
+        createdOrder: 5,
+        imageUrl: '',
+      },
+      {
+        id: 'SM-LT-002',
+        name: 'Liontin Medallion Inisial Bulat',
+        category: 'Liontin',
+        purity: '8K / 375',
+        weight: 1.40,
+        makingFee: 115000,
+        status: 'Pre-Order',
+        sizeSpec: 'Diameter 1,4 cm (Custom Inisial A–Z)',
+        typeSpec: 'Perhiasan Liontin • Yellow Gold Satin-Gloss',
+        certificateNote: 'Pre-Order 3–5 Hari • Disertai Surat Resmi Toko.',
+        description: 'Liontin koin medallion bertekstur satin lembut dengan pinggiran mengilap. Dapat dipesan dengan ukiran inisial pilihan Anda.',
+        tone: 'yellow17',
+        visualType: 'pendant-medallion',
+        createdOrder: 4,
+        imageUrl: '',
+      },
+
+      // --- LOGAM MULIA / EMAS BATANGAN (3 ITEM) ---
+      {
+        id: 'SM-LM-001',
+        name: 'Logam Mulia Antam CertiCard 1 Gram',
+        category: 'Logam Mulia',
+        purity: '24K / 999.9',
+        weight: 1.00,
+        makingFee: 75000,
+        status: 'Ready',
+        sizeSpec: 'Kemasan CertiCard 85 × 54 mm (Segel Utuh)',
+        typeSpec: 'Emas Batangan • Fine Gold 999.9% (CertiEye)',
+        certificateNote: 'Baru & Tersegel • Sertifikat CertiCard Resmi + Kwitansi Toko.',
+        description: 'Emas batangan murni 999.9% pecahan 1 gram dengan teknologi verifikasi QR CertiEye. Pilihan favorit untuk mulai menabung emas maupun kado.',
+        tone: 'yellow24',
+        visualType: 'bullion-bar',
+        bullionLabel: '1 g',
+        createdOrder: 3,
+        imageUrl: '',
+      },
+      {
+        id: 'SM-LM-002',
+        name: 'Logam Mulia Antam CertiCard 5 Gram',
+        category: 'Logam Mulia',
+        purity: '24K / 999.9',
+        weight: 5.00,
+        makingFee: 145000,
+        status: 'Ready',
+        sizeSpec: 'Kemasan CertiCard 85 × 54 mm (Segel Utuh)',
+        typeSpec: 'Emas Batangan • Fine Gold 999.9% (CertiEye)',
+        certificateNote: 'Baru & Tersegel • Sertifikat Resmi CertiCard + Kwitansi Toko.',
+        description: 'Emas batangan murni 5 gram dengan spread harga lebih efisien untuk investasi jangka menengah hingga panjang. Keaslian dapat dipindai langsung.',
+        tone: 'yellow24',
+        visualType: 'bullion-bar',
+        bullionLabel: '5 g',
+        createdOrder: 2,
+        imageUrl: '',
+      },
+      {
+        id: 'SM-LM-003',
+        name: 'Logam Mulia Antam CertiCard 10 Gram',
+        category: 'Logam Mulia',
+        purity: '24K / 999.9',
+        weight: 10.00,
+        makingFee: 210000,
+        status: 'Stok Terbatas',
+        sizeSpec: 'Kemasan CertiCard 85 × 54 mm (Segel Utuh)',
+        typeSpec: 'Emas Batangan • Fine Gold 999.9% (CertiEye)',
+        certificateNote: 'Baru & Tersegel • Sertifikat Resmi CertiCard + Kwitansi Toko.',
+        description: 'Pecahan investasi unggulan 10 gram berkadar 999.9% (24K). Likuiditas tinggi dan diterima luas untuk buyback dengan harga kompetitif.',
+        tone: 'yellow24',
+        visualType: 'bullion-bar',
+        bullionLabel: '10 g',
+        createdOrder: 1,
+        imageUrl: '',
+      },
+    ];
+
+    // Hitung estimasi harga konsisten berdasarkan harga acuan per kadar + ongkos/sertifikat (dibulatkan ke Rp 5.000 terdekat)
+    const PRODUCTS = RAW_PRODUCTS.map((item) => {
+      const rate = STORE_CONFIG.goldRates[item.purity] || 1240000;
+      const rawEstimate = item.weight * rate + (item.makingFee || 0);
+      const estimatedPrice = Math.round(rawEstimate / 5000) * 5000;
+      return {
+        ...item,
+        ratePerGram: rate,
+        estimatedPrice,
+      };
+    });
+
+    /**
+     * =========================================================================
+     * STATE APLIKASI
+     * =========================================================================
+     */
+    const state = {
+      category: 'Semua',
+      purity: 'Semua Kadar',
+      search: '',
+      sort: 'newest',
+      readyOnly: false,
+      cart: loadCartFromStorage(), // [{ id, qty }]
+      activeModalProductId: null,
+    };
+
+    function loadCartFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORE_CONFIG.storageKey);
+        if (!saved) return [];
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter((entry) => entry && typeof entry.id === 'string' && entry.qty > 0);
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCartToStorage() {
+      try {
+        localStorage.setItem(STORE_CONFIG.storageKey, JSON.stringify(state.cart));
+      } catch {
+        // Abaikan jika storage tidak tersedia
+      }
+    }
+
+    /**
+     * =========================================================================
+     * HELPER FORMATTER (RUPIAH & GRAMASI INDONESIA)
+     * =========================================================================
+     */
+    function formatRupiah(amount) {
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0,
+      }).format(amount);
+    }
+
+    function formatWeight(grams) {
+      return `${grams.toFixed(2).replace('.', ',')} gr`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function getStatusBadgeClasses(status) {
+      if (status === 'Ready') {
+        return {
+          bg: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          dot: 'bg-emerald-500',
+        };
+      }
+      if (status === 'Stok Terbatas') {
+        return {
+          bg: 'bg-amber-50 text-amber-800 border-amber-200',
+          dot: 'bg-amber-500',
+        };
+      }
+      return {
+        bg: 'bg-slate-100 text-slate-700 border-slate-200',
+        dot: 'bg-slate-500',
+      };
+    }
+
+    /**
+     * =========================================================================
+     * GENERATOR VISUAL STUDIO PRODUK EMAS (SVG ELEGAN & ANTI BROKEN IMAGE)
+     * =========================================================================
+     */
+    function getToneStops(tone) {
+      if (tone === 'yellow24') {
+        return { light: '#FFF2B2', mid: '#E2B12D', deep: '#9C6D0A', stroke: '#7A5207' };
+      }
+      if (tone === 'rose') {
+        return { light: '#FCE3D8', mid: '#D99B84', deep: '#9E614C', stroke: '#7D4735' };
+      }
+      if (tone === 'twotone') {
+        return { light: '#F8F9FA', mid: '#D6B055', deep: '#8F6A1A', stroke: '#6E5010' };
+      }
+      // default yellow17
+      return { light: '#FAF0C8', mid: '#D5AB49', deep: '#986F1A', stroke: '#765410' };
+    }
+
+    function generateProductVisual(product, uidSuffix = '') {
+      // Jika suatu saat admin mengisi imageUrl asli, tampilkan foto asli dengan fallback SVG
+      const gradId = `g-${product.id}-${uidSuffix}`.replace(/[^a-zA-Z0-9_-]/g, '');
+      const bgId = `bg-${product.id}-${uidSuffix}`.replace(/[^a-zA-Z0-9_-]/g, '');
+      const pearlId = `p-${product.id}-${uidSuffix}`.replace(/[^a-zA-Z0-9_-]/g, '');
+      const t = getToneStops(product.tone);
+      let artwork = '';
+
+      switch (product.visualType) {
+        case 'ring-solitaire':
+          artwork = `
+            <ellipse cx="160" cy="186" rx="54" ry="10" fill="#1B2027" opacity="0.08"/>
+            <circle cx="160" cy="134" r="46" fill="none" stroke="url(#${gradId})" stroke-width="11"/>
+            <circle cx="160" cy="134" r="40" fill="none" stroke="#FFFDF5" stroke-width="1.5" opacity="0.55"/>
+            <path d="M148 87 L160 72 L172 87 L160 95 Z" fill="#FFFFFF" stroke="#C9D1DC" stroke-width="1.2"/>
+            <path d="M148 87 L172 87 M160 72 L160 95" stroke="#DDE4EE" stroke-width="1"/>
+            <path d="M145 92 L152 82 M175 92 L168 82" stroke="url(#${gradId})" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="155" cy="79" r="2.2" fill="#FFFFFF"/>
+          `;
+          break;
+
+        case 'ring-twist':
+          artwork = `
+            <ellipse cx="160" cy="186" rx="54" ry="10" fill="#1B2027" opacity="0.08"/>
+            <ellipse cx="160" cy="130" rx="48" ry="44" fill="none" stroke="url(#${gradId})" stroke-width="9"/>
+            <path d="M118 112 C136 86, 184 86, 202 112" fill="none" stroke="${t.light}" stroke-width="4" stroke-linecap="round"/>
+            <path d="M126 100 C145 112, 175 112, 194 100" fill="none" stroke="url(#${gradId})" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="160" cy="96" r="5" fill="#FFFFFF" stroke="${t.deep}" stroke-width="1.5"/>
+            <circle cx="148" cy="100" r="2.8" fill="#FFFFFF" opacity="0.9"/>
+            <circle cx="172" cy="100" r="2.8" fill="#FFFFFF" opacity="0.9"/>
+          `;
+          break;
+
+        case 'ring-band':
+          artwork = `
+            <ellipse cx="160" cy="186" rx="58" ry="11" fill="#1B2027" opacity="0.08"/>
+            <ellipse cx="160" cy="132" rx="52" ry="40" fill="none" stroke="url(#${gradId})" stroke-width="16"/>
+            <ellipse cx="160" cy="128" rx="46" ry="34" fill="none" stroke="#FFFDF5" stroke-width="2" opacity="0.6"/>
+            <path d="M116 124 C122 104, 150 96, 174 98" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+          `;
+          break;
+
+        case 'ring-heritage':
+          artwork = `
+            <ellipse cx="160" cy="186" rx="56" ry="10" fill="#1B2027" opacity="0.09"/>
+            <circle cx="160" cy="132" r="46" fill="none" stroke="url(#${gradId})" stroke-width="14"/>
+            <circle cx="160" cy="132" r="46" fill="none" stroke="${t.stroke}" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.65"/>
+            <rect x="140" y="76" width="40" height="20" rx="10" fill="url(#${gradId})" stroke="${t.stroke}" stroke-width="1.2"/>
+            <circle cx="160" cy="86" r="4.5" fill="${t.light}"/>
+            <circle cx="149" cy="86" r="2.5" fill="${t.light}"/>
+            <circle cx="171" cy="86" r="2.5" fill="${t.light}"/>
+          `;
+          break;
+
+        case 'necklace-fine':
+          artwork = `
+            <ellipse cx="160" cy="190" rx="50" ry="8" fill="#1B2027" opacity="0.07"/>
+            <path d="M98 54 C98 132, 130 176, 160 176 C190 176, 222 132, 222 54" fill="none" stroke="url(#${gradId})" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M106 54 C106 126, 134 166, 160 166 C186 166, 214 126, 214 54" fill="none" stroke="url(#${gradId})" stroke-width="2.2" stroke-dasharray="3 3" opacity="0.85"/>
+            <circle cx="160" cy="176" r="5" fill="url(#${gradId})"/>
+            <circle cx="160" cy="54" r="3" fill="none" stroke="url(#${gradId})" stroke-width="2" opacity="0.4"/>
+          `;
+          break;
+
+        case 'necklace-beaded':
+          artwork = `
+            <ellipse cx="160" cy="190" rx="54" ry="8" fill="#1B2027" opacity="0.08"/>
+            <path d="M92 54 C94 134, 128 176, 160 176 C192 176, 226 134, 228 54" fill="none" stroke="url(#${gradId})" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="118" cy="134" r="5.5" fill="#FFFFFF" stroke="${t.deep}" stroke-width="1.2"/>
+            <circle cx="136" cy="158" r="6" fill="url(#${gradId})"/>
+            <circle cx="160" cy="175" r="7.5" fill="#FFFFFF" stroke="${t.deep}" stroke-width="1.4"/>
+            <circle cx="184" cy="158" r="6" fill="url(#${gradId})"/>
+            <circle cx="202" cy="134" r="5.5" fill="#FFFFFF" stroke="${t.deep}" stroke-width="1.2"/>
+          `;
+          break;
+
+        case 'necklace-chain':
+          artwork = `
+            <ellipse cx="160" cy="188" rx="48" ry="8" fill="#1B2027" opacity="0.07"/>
+            <path d="M102 54 C102 128, 130 170, 160 170 C190 170, 218 128, 218 54" fill="none" stroke="url(#${gradId})" stroke-width="5" stroke-dasharray="8 2" stroke-linecap="round"/>
+            <path d="M104 54 C104 126, 132 168, 160 168 C188 168, 216 126, 216 54" fill="none" stroke="${t.light}" stroke-width="1.4" opacity="0.7"/>
+          `;
+          break;
+
+        case 'bracelet-bangle':
+          artwork = `
+            <ellipse cx="160" cy="188" rx="68" ry="11" fill="#1B2027" opacity="0.08"/>
+            <ellipse cx="160" cy="126" rx="66" ry="44" fill="none" stroke="url(#${gradId})" stroke-width="13"/>
+            <ellipse cx="160" cy="123" rx="60" ry="38" fill="none" stroke="#FFFDF5" stroke-width="1.8" opacity="0.6"/>
+            <rect x="150" y="76" width="20" height="12" rx="4" fill="url(#${gradId})" stroke="${t.stroke}" stroke-width="1.2"/>
+            <circle cx="160" cy="82" r="2.2" fill="#FFFFFF"/>
+          `;
+          break;
+
+        case 'bracelet-paperclip':
+          artwork = `
+            <ellipse cx="160" cy="184" rx="64" ry="9" fill="#1B2027" opacity="0.08"/>
+            <g transform="translate(160,126) rotate(-14)">
+              <rect x="-78" y="-11" width="32" height="22" rx="11" fill="none" stroke="url(#${gradId})" stroke-width="5.5"/>
+              <rect x="-52" y="-11" width="32" height="22" rx="11" fill="none" stroke="url(#${gradId})" stroke-width="5.5"/>
+              <rect x="-26" y="-11" width="32" height="22" rx="11" fill="none" stroke="url(#${gradId})" stroke-width="5.5"/>
+              <rect x="0" y="-11" width="32" height="22" rx="11" fill="none" stroke="url(#${gradId})" stroke-width="5.5"/>
+              <rect x="26" y="-11" width="32" height="22" rx="11" fill="none" stroke="url(#${gradId})" stroke-width="5.5"/>
+              <rect x="52" y="-11" width="28" height="22" rx="11" fill="none" stroke="url(#${gradId})" stroke-width="5.5"/>
+            </g>
+          `;
+          break;
+
+        case 'bracelet-keroncong':
+          artwork = `
+            <ellipse cx="160" cy="188" rx="68" ry="11" fill="#1B2027" opacity="0.09"/>
+            <ellipse cx="152" cy="122" rx="58" ry="42" fill="none" stroke="url(#${gradId})" stroke-width="7.5"/>
+            <ellipse cx="162" cy="128" rx="58" ry="42" fill="none" stroke="url(#${gradId})" stroke-width="7.5"/>
+            <ellipse cx="170" cy="134" rx="58" ry="42" fill="none" stroke="url(#${gradId})" stroke-width="7.5"/>
+            <ellipse cx="162" cy="128" rx="58" ry="42" fill="none" stroke="${t.light}" stroke-width="1.2" stroke-dasharray="4 4"/>
+          `;
+          break;
+
+        case 'earring-pearl':
+          artwork = `
+            <ellipse cx="132" cy="176" rx="22" ry="6" fill="#1B2027" opacity="0.07"/>
+            <ellipse cx="188" cy="176" rx="22" ry="6" fill="#1B2027" opacity="0.07"/>
+            <circle cx="132" cy="126" r="24" fill="url(#${gradId})"/>
+            <circle cx="132" cy="126" r="18" fill="url(#${pearlId})"/>
+            <circle cx="126" cy="119" r="4.5" fill="#FFFFFF" opacity="0.85"/>
+            <circle cx="188" cy="126" r="24" fill="url(#${gradId})"/>
+            <circle cx="188" cy="126" r="18" fill="url(#${pearlId})"/>
+            <circle cx="182" cy="119" r="4.5" fill="#FFFFFF" opacity="0.85"/>
+          `;
+          break;
+
+        case 'earring-hoop':
+          artwork = `
+            <ellipse cx="130" cy="180" rx="22" ry="6" fill="#1B2027" opacity="0.07"/>
+            <ellipse cx="190" cy="180" rx="22" ry="6" fill="#1B2027" opacity="0.07"/>
+            <circle cx="130" cy="126" r="28" fill="none" stroke="url(#${gradId})" stroke-width="9"/>
+            <circle cx="130" cy="126" r="24" fill="none" stroke="#FFFDF5" stroke-width="1.4" opacity="0.6"/>
+            <circle cx="190" cy="126" r="28" fill="none" stroke="url(#${gradId})" stroke-width="9"/>
+            <circle cx="190" cy="126" r="24" fill="none" stroke="#FFFDF5" stroke-width="1.4" opacity="0.6"/>
+          `;
+          break;
+
+        case 'earring-teardrop':
+          artwork = `
+            <ellipse cx="130" cy="186" rx="18" ry="5" fill="#1B2027" opacity="0.07"/>
+            <ellipse cx="190" cy="186" rx="18" ry="5" fill="#1B2027" opacity="0.07"/>
+            <g transform="translate(130, 74)">
+              <circle cx="0" cy="8" r="5" fill="url(#${gradId})"/>
+              <path d="M0 16 C18 44, 24 68, 0 88 C-24 68, -18 44, 0 16 Z" fill="none" stroke="url(#${gradId})" stroke-width="5.5"/>
+              <path d="M0 30 C10 48, 12 62, 0 74 C-12 62, -10 48, 0 30 Z" fill="url(#${gradId})" opacity="0.35"/>
+              <circle cx="0" cy="58" r="4" fill="#FFFFFF"/>
+            </g>
+            <g transform="translate(190, 74)">
+              <circle cx="0" cy="8" r="5" fill="url(#${gradId})"/>
+              <path d="M0 16 C18 44, 24 68, 0 88 C-24 68, -18 44, 0 16 Z" fill="none" stroke="url(#${gradId})" stroke-width="5.5"/>
+              <path d="M0 30 C10 48, 12 62, 0 74 C-12 62, -10 48, 0 30 Z" fill="url(#${gradId})" opacity="0.35"/>
+              <circle cx="0" cy="58" r="4" fill="#FFFFFF"/>
+            </g>
+          `;
+          break;
+
+        case 'pendant-drop':
+          artwork = `
+            <ellipse cx="160" cy="186" rx="34" ry="7" fill="#1B2027" opacity="0.08"/>
+            <rect x="155" y="64" width="10" height="22" rx="5" fill="none" stroke="url(#${gradId})" stroke-width="4"/>
+            <path d="M160 84 C192 118, 198 148, 160 172 C122 148, 128 118, 160 84 Z" fill="none" stroke="url(#${gradId})" stroke-width="8"/>
+            <path d="M160 106 L172 134 L160 154 L148 134 Z" fill="#FFFFFF" stroke="#CFD8E3" stroke-width="1.2"/>
+            <path d="M148 134 L172 134 M160 106 L160 154" stroke="#E2E8F0" stroke-width="1"/>
+          `;
+          break;
+
+        case 'pendant-medallion':
+          artwork = `
+            <ellipse cx="160" cy="186" rx="38" ry="7" fill="#1B2027" opacity="0.08"/>
+            <rect x="155" y="62" width="10" height="20" rx="5" fill="none" stroke="url(#${gradId})" stroke-width="4"/>
+            <circle cx="160" cy="126" r="44" fill="url(#${gradId})" stroke="${t.stroke}" stroke-width="1.2"/>
+            <circle cx="160" cy="126" r="36" fill="none" stroke="#FFFDF5" stroke-width="1.5" opacity="0.7"/>
+            <text x="160" y="137" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="34" font-weight="600" fill="${t.stroke}" opacity="0.85">S</text>
+          `;
+          break;
+
+        case 'bullion-bar':
+        default:
+          artwork = `
+            <ellipse cx="160" cy="196" rx="62" ry="9" fill="#1B2027" opacity="0.1"/>
+            <!-- CertiCard Frame -->
+            <rect x="96" y="42" width="128" height="148" rx="12" fill="#1B2027" stroke="#3B4452" stroke-width="1.5"/>
+            <rect x="103" y="49" width="114" height="134" rx="8" fill="none" stroke="#D4AF37" stroke-width="0.9" opacity="0.5"/>
+            <text x="160" y="67" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700" letter-spacing="2" fill="#EAD399">FINE GOLD 999.9</text>
+            <!-- Gold Ingot -->
+            <rect x="122" y="79" width="76" height="80" rx="9" fill="url(#${gradId})" stroke="#FFF2B2" stroke-width="1.2"/>
+            <rect x="128" y="85" width="64" height="68" rx="6" fill="none" stroke="${t.stroke}" stroke-width="0.9" opacity="0.45"/>
+            <text x="160" y="109" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="11" font-weight="700" fill="${t.stroke}">ANTAM</text>
+            <text x="160" y="131" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="${t.stroke}">${product.bullionLabel || '1 g'}</text>
+            <text x="160" y="145" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="600" fill="${t.stroke}" opacity="0.85">24K • CERTIEYE</text>
+            <text x="160" y="176" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7" letter-spacing="1.4" fill="#9CA3AF">CERTICARD ORIGINAL</text>
+          `;
+          break;
+      }
+
+      const svgMarkup = `
+        <svg viewBox="0 0 320 230" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${product.name}">
+          <defs>
+            <radialGradient id="${bgId}" cx="50%" cy="42%" r="65%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="68%" stop-color="#F7F3EA"/>
+              <stop offset="100%" stop-color="#EDE6D8"/>
+            </radialGradient>
+            <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${t.light}"/>
+              <stop offset="48%" stop-color="${t.mid}"/>
+              <stop offset="100%" stop-color="${t.deep}"/>
+            </linearGradient>
+            <radialGradient id="${pearlId}" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="65%" stop-color="#F5F2EB"/>
+              <stop offset="100%" stop-color="#D8D2C5"/>
+            </radialGradient>
+          </defs>
+          <rect width="320" height="230" fill="url(#${bgId})"/>
+          <!-- Bingkai halus studio -->
+          <rect x="10" y="10" width="300" height="210" rx="10" fill="none" stroke="#D5AB49" stroke-width="0.6" opacity="0.25"/>
+          ${artwork}
+        </svg>
+      `;
+
+      if (product.imageUrl) {
+        return `<img src="${product.imageUrl}" alt="${product.name}" class="w-full h-full object-cover" loading="lazy" />`;
+      }
+      return svgMarkup;
+    }
+
+    /**
+     * =========================================================================
+     * LOGIKA FILTER, PENCARIAN, & PENGURUTAN
+     * =========================================================================
+     */
+    function getFilteredProducts() {
+      const q = state.search.trim().toLowerCase();
+      const qNormalized = q.replace(',', '.');
+
+      const filtered = PRODUCTS.filter((p) => {
+        if (state.category !== 'Semua' && p.category !== state.category) {
+          return false;
+        }
+        if (state.purity !== 'Semua Kadar' && p.purity !== state.purity) {
+          return false;
+        }
+        if (state.readyOnly && p.status !== 'Ready') {
+          return false;
+        }
+        if (q) {
+          const weightComma = p.weight.toFixed(2).replace('.', ',');
+          const weightDot = p.weight.toFixed(2);
+          const searchable = [
+            p.name,
+            p.id,
+            p.category,
+            p.purity,
+            p.typeSpec,
+            p.status,
+            `${weightComma} gr`,
+            `${weightDot} gr`,
+            `${p.weight}g`,
+          ]
+            .join(' ')
+            .toLowerCase();
+
+          if (!searchable.includes(q) && !searchable.includes(qNormalized)) {
+            return false;
+          }
+        }
+        return true;
+      });
+
+      // Pengurutan
+      const sorted = [...filtered];
+      switch (state.sort) {
+        case 'weight-asc':
+          sorted.sort((a, b) => a.weight - b.weight);
+          break;
+        case 'weight-desc':
+          sorted.sort((a, b) => b.weight - a.weight);
+          break;
+        case 'price-asc':
+          sorted.sort((a, b) => a.estimatedPrice - b.estimatedPrice);
+          break;
+        case 'price-desc':
+          sorted.sort((a, b) => b.estimatedPrice - a.estimatedPrice);
+          break;
+        case 'newest':
+        default:
+          sorted.sort((a, b) => b.createdOrder - a.createdOrder);
+          break;
+      }
+
+      return sorted;
+    }
+
+    /**
+     * =========================================================================
+     * RENDER KOMPONEN FILTER
+     * =========================================================================
+     */
+    function renderCategoryFilters() {
+      const container = document.getElementById('categoryFilterBar');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const count =
+          cat === 'Semua'
+            ? PRODUCTS.length
+            : PRODUCTS.filter((p) => p.category === cat).length;
+        const isActive = state.category === cat;
+        return `
+          <button
+            type="button"
+            data-category="${cat}"
+            role="tab"
+            aria-selected="${isActive}"
+            class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition cursor-pointer ${
+              isActive
+                ? 'bg-charcoal-900 text-white border-charcoal-900 shadow-sm'
+                : 'bg-ivory-50 text-charcoal-700 border-ivory-300 hover:border-gold-400 hover:bg-gold-50/50 hover:text-charcoal-900'
+            }"
+          >
+            <span>${cat}</span>
+            <span class="text-[11px] px-1.5 py-0.5 rounded-full tabular-nums ${
+              isActive ? 'bg-gold-400/25 text-gold-200' : 'bg-ivory-200 text-charcoal-600'
+            }">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('button[data-category]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.category;
+          renderAll();
+        });
+      });
+    }
+
+    function renderPurityFilters() {
+      const container = document.getElementById('purityFilterBar');
+      container.innerHTML = PURITY_OPTIONS.map((purity) => {
+        const isActive = state.purity === purity;
+        return `
+          <button
+            type="button"
+            data-purity="${purity}"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+              isActive
+                ? 'bg-gold-500 text-white border-gold-600 shadow-sm'
+                : 'bg-ivory-50 text-charcoal-700 border-ivory-300 hover:border-gold-400 hover:text-charcoal-900'
+            }"
+          >
+            ${purity}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('button[data-purity]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.purity = btn.dataset.purity;
+          renderAll();
+        });
+      });
+    }
+
+    /**
+     * =========================================================================
+     * RENDER KATALOG PRODUK
+     * =========================================================================
+     */
+    function getCartQuantity(productId) {
+      const found = state.cart.find((item) => item.id === productId);
+      return found ? found.qty : 0;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+      const resultCountText = document.getElementById('resultCountText');
+      const activeFilterTags = document.getElementById('activeFilterTags');
+      const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+
+      const items = getFilteredProducts();
+      const hasActiveFilters =
+        state.category !== 'Semua' ||
+        state.purity !== 'Semua Kadar' ||
+        state.search.trim() !== '' ||
+        state.readyOnly;
+
+      resetFiltersBtn.classList.toggle('hidden', !hasActiveFilters);
+
+      resultCountText.innerHTML = `Menampilkan <strong class="text-charcoal-900 tabular-nums">${items.length}</strong> dari <span class="tabular-nums">${PRODUCTS.length}</span> produk emas`;
+
+      // Tag ringkasan filter aktif
+      const tags = [];
+      if (state.category !== 'Semua') tags.push(`Kategori: ${state.category}`);
+      if (state.purity !== 'Semua Kadar') tags.push(`Kadar: ${state.purity}`);
+      if (state.readyOnly) tags.push('Ready Stock');
+      if (state.search.trim()) tags.push(`Cari: "${escapeHtml(state.search.trim())}"`);
+
+      activeFilterTags.innerHTML = tags
+        .map(
+          (tag) =>
+            `<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-gold-50 border border-gold-200 text-gold-700 font-medium">${tag}</span>`
+        )
+        .join('');
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        refreshIcons();
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = items
+        .map((p) => {
+          const statusStyle = getStatusBadgeClasses(p.status);
+          const qtyInCart = getCartQuantity(p.id);
+          return `
+            <article class="group bg-white border border-ivory-300/90 rounded-2xl overflow-hidden shadow-card hover:shadow-cardHover hover:border-gold-300/90 transition-all duration-200 flex flex-col">
+              <!-- Area Foto / Visual Produk -->
+              <div class="relative aspect-[4/3] bg-ivory-100 overflow-hidden cursor-pointer" data-open-detail="${p.id}">
+                <div class="w-full h-full group-hover:scale-[1.03] transition-transform duration-300">
+                  ${generateProductVisual(p, 'card')}
+                </div>
+
+                <!-- Badge Status Ketersediaan -->
+                <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border backdrop-blur-sm ${statusStyle.bg}">
+                  <span class="w-1.5 h-1.5 rounded-full ${statusStyle.dot}"></span>
+                  ${p.status}
+                </span>
+
+                <!-- Badge Kategori -->
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-medium bg-charcoal-900/80 text-ivory-100 backdrop-blur-sm">
+                  ${p.category}
+                </span>
+
+                <!-- Indikator jika sudah dipilih -->
+                ${
+                  qtyInCart > 0
+                    ? `<span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-gold-500 text-white shadow-sm">
+                         <i data-lucide="check" class="w-3 h-3"></i>
+                         Dipilih (${qtyInCart})
+                       </span>`
+                    : ''
+                }
+              </div>
+
+              <!-- Informasi Produk -->
+              <div class="p-4 flex-1 flex flex-col">
+                <div class="flex items-center justify-between gap-2 text-[11px] text-charcoal-600 font-medium">
+                  <span class="font-mono tracking-wide uppercase">${p.id}</span>
+                  <span class="text-gold-700 font-semibold">${p.purity}</span>
+                </div>
+
+                <h3
+                  class="mt-1 font-serif text-base font-semibold text-charcoal-900 leading-snug line-clamp-2 group-hover:text-gold-700 transition-colors cursor-pointer"
+                  data-open-detail="${p.id}"
+                >
+                  ${p.name}
+                </h3>
+
+                <!-- Spesifikasi Utama: Kadar & Berat -->
+                <div class="mt-3 grid grid-cols-2 gap-2">
+                  <div class="bg-ivory-100 border border-ivory-200 rounded-xl px-2.5 py-2">
+                    <div class="text-[10px] uppercase tracking-wider text-charcoal-600">Kadar</div>
+                    <div class="text-xs font-bold text-charcoal-900 mt-0.5">${p.purity}</div>
+                  </div>
+                  <div class="bg-ivory-100 border border-ivory-200 rounded-xl px-2.5 py-2">
+                    <div class="text-[10px] uppercase tracking-wider text-charcoal-600">Est. Berat</div>
+                    <div class="text-xs font-bold text-charcoal-900 mt-0.5 tabular-nums">${formatWeight(p.weight)}</div>
+                  </div>
+                </div>
+
+                <!-- Estimasi Harga & Keterangan Singkat -->
+                <div class="mt-3.5 pt-3 border-t border-ivory-200">
+                  <div class="text-[11px] text-charcoal-600">Estimasi Harga</div>
+                  <div class="text-lg font-bold text-charcoal-900 tabular-nums tracking-tight">
+                    ${formatRupiah(p.estimatedPrice)}
+                  </div>
+                  <p class="mt-1 text-[11px] text-charcoal-600/90 leading-snug">
+                    Harga final mengikuti berat timbangan aktual &amp; ketentuan ongkos toko.
+                  </p>
+                </div>
+
+                <!-- Tombol Aksi -->
+                <div class="mt-auto pt-4 grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    data-open-detail="${p.id}"
+                    class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-ivory-300 bg-ivory-50 hover:bg-ivory-200/70 hover:border-charcoal-600/40 text-charcoal-800 text-xs font-semibold transition cursor-pointer"
+                  >
+                    <i data-lucide="eye" class="w-3.5 h-3.5 text-charcoal-600"></i>
+                    <span>Detail Produk</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-add-cart="${p.id}"
+                    class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer active:scale-[0.98] ${
+                      qtyInCart > 0
+                        ? 'bg-gold-600 hover:bg-gold-700 text-white'
+                        : 'bg-charcoal-900 hover:bg-charcoal-800 text-white'
+                    }"
+                  >
+                    <i data-lucide="${qtyInCart > 0 ? 'plus' : 'shopping-bag'}" class="w-3.5 h-3.5 text-gold-300"></i>
+                    <span>${qtyInCart > 0 ? 'Tambah Lagi' : 'Pilih / Tanya'}</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      // Pasang event listener kartu
+      grid.querySelectorAll('[data-open-detail]').forEach((el) => {
+        el.addEventListener('click', () => openProductModal(el.dataset.openDetail));
+      });
+      grid.querySelectorAll('[data-add-cart]').forEach((btn) => {
+        btn.addEventListener('click', () => addToCart(btn.dataset.addCart));
+      });
+
+      refreshIcons();
+    }
+
+    /**
+     * =========================================================================
+     * MODAL DETAIL PRODUK
+     * =========================================================================
+     */
+    function openProductModal(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      state.activeModalProductId = productId;
+      const modal = document.getElementById('productModal');
+      const body = document.getElementById('productModalBody');
+      const statusStyle = getStatusBadgeClasses(product.status);
+      const qtyInCart = getCartQuantity(product.id);
+
+      body.innerHTML = `
+        <!-- Kiri: Visual Besar -->
+        <div class="md:col-span-5 bg-ivory-100 relative flex flex-col justify-between border-b md:border-b-0 md:border-r border-ivory-200">
+          <div class="aspect-[4/3] md:aspect-auto md:flex-1 flex items-center justify-center p-2">
+            ${generateProductVisual(product, 'modal')}
+          </div>
+          <div class="px-5 py-3 bg-white/80 border-t border-ivory-200 flex items-center justify-between text-xs">
+            <span class="font-mono font-semibold text-charcoal-700">${product.id}</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold border ${statusStyle.bg}">
+              <span class="w-1.5 h-1.5 rounded-full ${statusStyle.dot}"></span>
+              ${product.status}
+            </span>
+          </div>
+        </div>
+
+        <!-- Kanan: Spesifikasi & Aksi -->
+        <div class="md:col-span-7 p-5 sm:p-6 flex flex-col">
+          <div class="pr-8">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-gold-700">${product.category} • ${product.purity}</span>
+            <h2 id="modalProductName" class="font-serif text-xl sm:text-2xl font-semibold text-charcoal-900 mt-1 leading-snug">
+              ${product.name}
+            </h2>
+          </div>
+
+          <p class="mt-2.5 text-sm text-charcoal-700 leading-relaxed">
+            ${product.description}
+          </p>
+
+          <!-- Harga Estimasi -->
+          <div class="mt-4 p-3.5 rounded-2xl bg-gold-50/80 border border-gold-200/90">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <span class="text-xs font-medium text-charcoal-700">Estimasi Harga Saat Ini</span>
+              <span class="text-2xl font-bold text-charcoal-900 tabular-nums">${formatRupiah(product.estimatedPrice)}</span>
+            </div>
+            <p class="mt-1 text-[11px] text-charcoal-600 leading-relaxed">
+              Berdasarkan simulasi acuan ${product.purity} (${formatRupiah(product.ratePerGram)}/gr) × ${formatWeight(product.weight)} + estimasi ongkos/sertifikat. Harga final menyesuaikan berat timbangan aktual di toko.
+            </p>
+          </div>
+
+          <!-- Tabel Spesifikasi Lengkap -->
+          <div class="mt-4 space-y-2 text-xs sm:text-sm">
+            <div class="flex justify-between gap-4 py-1.5 border-b border-ivory-200">
+              <span class="text-charcoal-600">Kode Model</span>
+              <span class="font-mono font-semibold text-charcoal-900">${product.id}</span>
+            </div>
+            <div class="flex justify-between gap-4 py-1.5 border-b border-ivory-200">
+              <span class="text-charcoal-600">Kadar Emas</span>
+              <span class="font-semibold text-charcoal-900">${product.purity}</span>
+            </div>
+            <div class="flex justify-between gap-4 py-1.5 border-b border-ivory-200">
+              <span class="text-charcoal-600">Estimasi Berat</span>
+              <span class="font-semibold text-charcoal-900 tabular-nums">${formatWeight(product.weight)}</span>
+            </div>
+            <div class="flex justify-between gap-4 py-1.5 border-b border-ivory-200">
+              <span class="text-charcoal-600 shrink-0">Perkiraan Ukuran</span>
+              <span class="font-medium text-charcoal-900 text-right">${product.sizeSpec}</span>
+            </div>
+            <div class="flex justify-between gap-4 py-1.5 border-b border-ivory-200">
+              <span class="text-charcoal-600 shrink-0">Tipe Produk</span>
+              <span class="font-medium text-charcoal-900 text-right">${product.typeSpec}</span>
+            </div>
+            <div class="flex justify-between gap-4 py-1.5">
+              <span class="text-charcoal-600 shrink-0">Kondisi &amp; Surat</span>
+              <span class="font-medium text-charcoal-900 text-right">${product.certificateNote}</span>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi Modal -->
+          <div class="mt-5 pt-4 border-t border-ivory-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              id="modalAddCartBtn"
+              class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-white text-sm font-semibold transition cursor-pointer"
+            >
+              <i data-lucide="shopping-bag" class="w-4 h-4 text-gold-300"></i>
+              <span>${qtyInCart > 0 ? `Tambah ke Pilihan (${qtyInCart})` : 'Masukkan ke Daftar Pilihan'}</span>
+            </button>
+
+            <button
+              type="button"
+              id="modalDirectWaBtn"
+              class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition cursor-pointer"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Tanya Langsung via WA</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('modalAddCartBtn').addEventListener('click', () => {
+        addToCart(product.id);
+        // Perbarui label tombol modal
+        const newQty = getCartQuantity(product.id);
+        document.getElementById('modalAddCartBtn').innerHTML = `
+          <i data-lucide="check" class="w-4 h-4 text-gold-300"></i>
+          <span>Sudah di Daftar Pilihan (${newQty})</span>
+        `;
+        refreshIcons();
+      });
+
+      document.getElementById('modalDirectWaBtn').addEventListener('click', () => {
+        const msg = buildSingleProductWhatsAppMessage(product);
+        openWhatsApp(msg);
+      });
+
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      refreshIcons();
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      state.activeModalProductId = null;
+      if (document.getElementById('cartDrawer').classList.contains('hidden')) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * LOGIKA DAFTAR PILIHAN / KERANJANG & DRAWER WHATSAPP
+     * =========================================================================
+     */
+    function addToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = state.cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: productId, qty: 1 });
+      }
+      saveCartToStorage();
+      renderProducts();
+      renderCartUI();
+      showToast(`"${product.name}" ditambahkan ke Daftar Pilihan.`);
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = state.cart.findIndex((item) => item.id === productId);
+      if (idx === -1) return;
+
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      saveCartToStorage();
+      renderProducts();
+      renderCartUI();
+    }
+
+    function removeFromCart(productId) {
+      state.cart = state.cart.filter((item) => item.id !== productId);
+      saveCartToStorage();
+      renderProducts();
+      renderCartUI();
+    }
+
+    function clearCart() {
+      if (state.cart.length === 0) return;
+      state.cart = [];
+      saveCartToStorage();
+      renderProducts();
+      renderCartUI();
+      showToast('Daftar pilihan telah dikosongkan.');
+    }
+
+    function getCartSummary() {
+      let totalQty = 0;
+      let totalWeight = 0;
+      let totalPrice = 0;
+      const detailedItems = [];
+
+      state.cart.forEach((entry) => {
+        const product = PRODUCTS.find((p) => p.id === entry.id);
+        if (!product) return;
+        const subtotalWeight = product.weight * entry.qty;
+        const subtotalPrice = product.estimatedPrice * entry.qty;
+        totalQty += entry.qty;
+        totalWeight += subtotalWeight;
+        totalPrice += subtotalPrice;
+        detailedItems.push({
+          ...product,
+          qty: entry.qty,
+          subtotalWeight,
+          subtotalPrice,
+        });
+      });
+
+      return { detailedItems, totalQty, totalWeight, totalPrice };
+    }
+
+    function renderCartUI() {
+      const summary = getCartSummary();
+
+      // Header Badge
+      const badge = document.getElementById('headerCartBadge');
+      badge.textContent = summary.totalQty;
+
+      // Floating Bar Mobile
+      const mobileBar = document.getElementById('mobileStickyCartBar');
+      if (summary.totalQty > 0) {
+        mobileBar.classList.remove('hidden');
+        document.getElementById('mobileBarCount').textContent = summary.totalQty;
+        document.getElementById('mobileBarWeight').textContent = formatWeight(summary.totalWeight);
+        document.getElementById('mobileBarTotal').textContent = formatRupiah(summary.totalPrice);
+      } else {
+        mobileBar.classList.add('hidden');
+      }
+
+      // Drawer Content
+      const container = document.getElementById('drawerItemsContainer');
+      const checkoutWaBtn = document.getElementById('checkoutWaBtn');
+      const copyWaMessageBtn = document.getElementById('copyWaMessageBtn');
+      const clearCartBtn = document.getElementById('clearCartBtn');
+
+      document.getElementById('drawerTotalQty').textContent = `${summary.totalQty} unit`;
+      document.getElementById('drawerTotalWeight').textContent = formatWeight(summary.totalWeight);
+      document.getElementById('drawerTotalPrice').textContent = formatRupiah(summary.totalPrice);
+
+      const isEmpty = summary.detailedItems.length === 0;
+      checkoutWaBtn.disabled = isEmpty;
+      copyWaMessageBtn.disabled = isEmpty;
+      clearCartBtn.classList.toggle('hidden', isEmpty);
+
+      if (isEmpty) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-2xl bg-ivory-200/80 border border-ivory-300 flex items-center justify-center mb-4">
+              <i data-lucide="shopping-bag" class="w-7 h-7 text-gold-600"></i>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-charcoal-900">Belum Ada Produk Dipilih</h3>
+            <p class="text-xs text-charcoal-600 mt-1.5 max-w-xs leading-relaxed">
+              Klik tombol <strong>"Pilih / Tanya"</strong> pada produk yang Anda minati untuk membandingkan berat, estimasi harga, dan konsultasi langsung via WhatsApp.
+            </p>
+            <button
+              type="button"
+              id="drawerExploreBtn"
+              class="mt-5 px-4 py-2.5 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-white text-xs font-semibold transition"
+            >
+              Jelajahi Katalog Emas
+            </button>
+          </div>
+        `;
+        document.getElementById('drawerExploreBtn').addEventListener('click', closeDrawer);
+        refreshIcons();
+        return;
+      }
+
+      container.innerHTML = summary.detailedItems
+        .map(
+          (item) => `
+          <div class="bg-white border border-ivory-300 rounded-2xl p-3 shadow-sm flex gap-3">
+            <div class="w-20 h-20 rounded-xl overflow-hidden bg-ivory-100 border border-ivory-200 shrink-0 cursor-pointer" data-drawer-detail="${item.id}">
+              ${generateProductVisual(item, 'cart')}
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[10px] font-mono text-charcoal-600">${item.id} • ${item.purity}</div>
+                  <h4 class="text-sm font-semibold text-charcoal-900 leading-snug truncate cursor-pointer hover:text-gold-700" data-drawer-detail="${item.id}">
+                    ${item.name}
+                  </h4>
+                </div>
+                <button
+                  type="button"
+                  data-remove-cart="${item.id}"
+                  class="p-1 rounded-md text-charcoal-600/70 hover:text-red-600 hover:bg-red-50 transition shrink-0"
+                  aria-label="Hapus ${item.name}"
+                >
+                  <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+
+              <div class="mt-1 text-xs text-charcoal-600 tabular-nums">
+                ${formatWeight(item.weight)} / unit • ${formatRupiah(item.estimatedPrice)}
+              </div>
+
+              <div class="mt-2.5 flex items-center justify-between gap-2">
+                <!-- Qty Stepper -->
+                <div class="inline-flex items-center border border-ivory-300 rounded-lg bg-ivory-50">
+                  <button
+                    type="button"
+                    data-qty-dec="${item.id}"
+                    class="w-7 h-7 flex items-center justify-center text-charcoal-800 hover:bg-ivory-200 rounded-l-lg transition"
+                    aria-label="Kurangi jumlah"
+                  >
+                    <i data-lucide="minus" class="w-3 h-3"></i>
+                  </button>
+                  <span class="w-8 text-center text-xs font-bold text-charcoal-900 tabular-nums">${item.qty}</span>
+                  <button
+                    type="button"
+                    data-qty-inc="${item.id}"
+                    class="w-7 h-7 flex items-center justify-center text-charcoal-800 hover:bg-ivory-200 rounded-r-lg transition"
+                    aria-label="Tambah jumlah"
+                  >
+                    <i data-lucide="plus" class="w-3 h-3"></i>
+                  </button>
+                </div>
+
+                <!-- Subtotal item -->
+                <div class="text-right tabular-nums">
+                  <div class="text-[10px] text-charcoal-600">${formatWeight(item.subtotalWeight)}</div>
+                  <div class="text-xs font-bold text-gold-700">${formatRupiah(item.subtotalPrice)}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      container.querySelectorAll('[data-qty-dec]').forEach((btn) => {
+        btn.addEventListener('click', () => updateCartQty(btn.dataset.qtyDec, -1));
+      });
+      container.querySelectorAll('[data-qty-inc]').forEach((btn) => {
+        btn.addEventListener('click', () => updateCartQty(btn.dataset.qtyInc, 1));
+      });
+      container.querySelectorAll('[data-remove-cart]').forEach((btn) => {
+        btn.addEventListener('click', () => removeFromCart(btn.dataset.removeCart));
+      });
+      container.querySelectorAll('[data-drawer-detail]').forEach((el) => {
+        el.addEventListener('click', () => {
+          closeDrawer();
+          openProductModal(el.dataset.drawerDetail);
+        });
+      });
+
+      refreshIcons();
+    }
+
+    function openDrawer() {
+      const drawer = document.getElementById('cartDrawer');
+      drawer.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      renderCartUI();
+    }
+
+    function closeDrawer() {
+      const drawer = document.getElementById('cartDrawer');
+      drawer.classList.add('hidden');
+      if (document.getElementById('productModal').classList.contains('hidden')) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * PEMBUAT FORMAT PESAN WHATSAPP OTOMATIS
+     * =========================================================================
+     */
+    function buildCartWhatsAppMessage() {
+      const summary = getCartSummary();
+      const buyerName = document.getElementById('buyerNameInput').value.trim();
+      const buyerNote = document.getElementById('buyerNoteInput').value.trim();
+
+      const lines = [
+        `Halo Admin *${STORE_CONFIG.name}*,`,
+        buyerName
+          ? `Perkenalkan saya *${buyerName}*. Saya tertarik untuk konsultasi / memesan produk emas berikut dari katalog website:`
+          : `Saya tertarik untuk konsultasi / memesan produk emas berikut dari katalog website:`,
+        '',
+      ];
+
+      summary.detailedItems.forEach((item, index) => {
+        lines.push(`${index + 1}. *${item.name}* (${item.id})`);
+        lines.push(`   • Kadar: ${item.purity}`);
+        lines.push(`   • Berat: ${formatWeight(item.weight)} × ${item.qty} = ${formatWeight(item.subtotalWeight)}`);
+        lines.push(`   • Est. Harga: ${formatRupiah(item.subtotalPrice)} (${item.status})`);
+      });
+
+      lines.push('');
+      lines.push(`*Ringkasan Daftar Pilihan:*`);
+      lines.push(`• Total Unit: ${summary.totalQty} item`);
+      lines.push(`• Total Estimasi Berat: ${formatWeight(summary.totalWeight)}`);
+      lines.push(`• Total Estimasi Harga: ${formatRupiah(summary.totalPrice)}`);
+
+      if (buyerNote) {
+        lines.push('');
+        lines.push(`*Catatan Tambahan:* ${buyerNote}`);
+      }
+
+      lines.push('');
+      lines.push(`Mohon informasi ketersediaan stok, foto/video aktual, serta harga terbarunya ya. Terima kasih.`);
+
+      return lines.join('\n');
+    }
+
+    function buildSingleProductWhatsAppMessage(product) {
+      return [
+        `Halo Admin *${STORE_CONFIG.name}*,`,
+        `Saya ingin menanyakan detail & ketersediaan produk emas berikut:`,
+        '',
+        `*${product.name}* (${product.id})`,
+        `• Kategori: ${product.category}`,
+        `• Kadar: ${product.purity}`,
+        `• Estimasi Berat: ${formatWeight(product.weight)}`,
+        `• Estimasi Harga Katalog: ${formatRupiah(product.estimatedPrice)}`,
+        `• Status Katalog: ${product.status}`,
+        '',
+        `Mohon info ketersediaan ukuran, foto/video real, dan harga pastinya hari ini. Terima kasih.`,
+      ].join('\n');
+    }
+
+    function openWhatsApp(messageText) {
+      const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(messageText)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    /**
+     * =========================================================================
+     * TOAST NOTIFICATION
+     * =========================================================================
+     */
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className =
+        'pointer-events-auto bg-charcoal-900 text-white border border-gold-400/40 rounded-xl px-4 py-3 shadow-xl flex items-center gap-2.5 text-xs font-medium animate-slide-up';
+      toast.innerHTML = `
+        <span class="w-5 h-5 rounded-full bg-gold-400/20 text-gold-300 flex items-center justify-center shrink-0">
+          <i data-lucide="check" class="w-3.5 h-3.5"></i>
+        </span>
+        <span class="leading-snug">${message}</span>
+      `;
+      container.appendChild(toast);
+      refreshIcons();
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        toast.style.transition = 'all 0.2s ease';
+        setTimeout(() => toast.remove(), 220);
+      }, 2600);
+    }
+
+    /**
+     * =========================================================================
+     * RENDER KESELURUHAN & INISIALISASI EVENT
+     * =========================================================================
+     */
+    function renderAll() {
+      renderCategoryFilters();
+      renderPurityFilters();
+      renderProducts();
+      renderCartUI();
+    }
+
+    function resetAllFilters() {
+      state.category = 'Semua';
+      state.purity = 'Semua Kadar';
+      state.search = '';
+      state.sort = 'newest';
+      state.readyOnly = false;
+
+      document.getElementById('searchInputDesktop').value = '';
+      document.getElementById('searchInputMobile').value = '';
+      document.getElementById('clearSearchDesktop').classList.add('hidden');
+      document.getElementById('clearSearchMobile').classList.add('hidden');
+      document.getElementById('readyOnlyToggle').checked = false;
+      document.getElementById('sortSelect').value = 'newest';
+
+      renderAll();
+    }
+
+    function syncSearchInputs(value) {
+      state.search = value;
+      const desktop = document.getElementById('searchInputDesktop');
+      const mobile = document.getElementById('searchInputMobile');
+      if (desktop.value !== value) desktop.value = value;
+      if (mobile.value !== value) mobile.value = value;
+
+      const hasText = value.trim().length > 0;
+      document.getElementById('clearSearchDesktop').classList.toggle('hidden', !hasText);
+      document.getElementById('clearSearchMobile').classList.toggle('hidden', !hasText);
+
+      renderProducts();
+    }
+
+    function initApp() {
+      // Tampilkan tanggal hari ini & harga acuan dari STORE_CONFIG
+      const todayFormatted = new Intl.DateTimeFormat('id-ID', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      }).format(new Date());
+
+      document.getElementById('priceDateLabel').textContent = `Diperbarui ${todayFormatted} • Simulasi`;
+      document.getElementById('rate24k').textContent = formatRupiah(STORE_CONFIG.goldRates['24K / 999.9']);
+      document.getElementById('rate17k').textContent = formatRupiah(STORE_CONFIG.goldRates['17K / 750']);
+      document.getElementById('rate8k').textContent = formatRupiah(STORE_CONFIG.goldRates['8K / 375']);
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      // Search listeners (Desktop & Mobile)
+      document.getElementById('searchInputDesktop').addEventListener('input', (e) => {
+        syncSearchInputs(e.target.value);
+      });
+      document.getElementById('searchInputMobile').addEventListener('input', (e) => {
+        syncSearchInputs(e.target.value);
+      });
+      document.getElementById('clearSearchDesktop').addEventListener('click', () => syncSearchInputs(''));
+      document.getElementById('clearSearchMobile').addEventListener('click', () => syncSearchInputs(''));
+
+      // Ready only toggle & sorting
+      document.getElementById('readyOnlyToggle').addEventListener('change', (e) => {
+        state.readyOnly = e.target.checked;
+        renderProducts();
+      });
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderProducts();
+      });
+
+      // Reset buttons
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+
+      // Modal events
+      document.getElementById('closeProductModalBtn').addEventListener('click', closeProductModal);
+      document.getElementById('productModalBackdrop').addEventListener('click', closeProductModal);
+
+      // Drawer events
+      document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+      document.getElementById('mobileStickyCartBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+      document.getElementById('cartDrawerBackdrop').addEventListener('click', closeDrawer);
+
+      // Checkout & Copy WA message
+      document.getElementById('checkoutWaBtn').addEventListener('click', () => {
+        if (state.cart.length === 0) return;
+        const msg = buildCartWhatsAppMessage();
+        openWhatsApp(msg);
+      });
+
+      document.getElementById('copyWaMessageBtn').addEventListener('click', async () => {
+        if (state.cart.length === 0) return;
+        const msg = buildCartWhatsAppMessage();
+        try {
+          await navigator.clipboard.writeText(msg);
+          showToast('Ringkasan pesan WhatsApp berhasil disalin!');
+        } catch {
+          showToast('Gagal menyalin otomatis. Silakan gunakan tombol WhatsApp.');
+        }
+      });
+
+      document.getElementById('clearCartBtn').addEventListener('click', clearCart);
+
+      // Footer direct WA button
+      document.getElementById('footerDirectWaBtn').addEventListener('click', () => {
+        openWhatsApp(`Halo Admin *${STORE_CONFIG.name}*, saya ingin berkonsultasi mengenai koleksi perhiasan & logam mulia hari ini.`);
+      });
+
+      // Keyboard Escape untuk tutup modal/drawer
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!document.getElementById('productModal').classList.contains('hidden')) {
+            closeProductModal();
+          } else if (!document.getElementById('cartDrawer').classList.contains('hidden')) {
+            closeDrawer();
+          }
+        }
+      });
+
+      renderAll();
+      refreshIcons();
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
